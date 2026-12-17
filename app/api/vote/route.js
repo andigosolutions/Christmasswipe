@@ -1,2 +1,0 @@
-import {db,contest} from '../../../lib/db';
-export async function POST(req){try{const {unit,votes}=await req.json();const s=db(),c=await contest(s);const {data,error}=await s.rpc('submit_ballot',{p_contest_id:c.id,p_unit_number:String(unit),p_votes:votes});if(error)return Response.json({error:error.code==='P0001'?error.message:'No se pudo registrar la votación.'},{status:400});return Response.json(data);}catch{return Response.json({error:'Error de conexión.'},{status:500});}}
